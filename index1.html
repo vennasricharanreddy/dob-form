@@ -1,0 +1,108 @@
+<html>
+    <head>
+        <title>Form Demo</title>
+        <style>
+    body{
+        font-family: Arial, sans-serif;
+        background-color: #0f172a;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1{
+        text-align: center;
+        color: #e8a0a8;
+    }
+
+    label{
+        display: block;
+        margin: 10px 0 5px;
+    }
+
+    input{
+        width: 100%;
+        padding: 8px;
+        font-size: 16px;
+        box-sizing: border-box;
+        border: 1px solid #cbd5e1;
+    }
+
+    button{
+        padding: 10px 15px;
+        margin: 5px;
+        background-color: #e8a0a8;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover{
+        background-color: #c47780;
+    }
+
+    .formcontainer{
+        width: 400px;
+        margin: 50px auto;
+        background-color: #f8f5f2;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    }
+
+    span#age_span{
+        font-weight: bold;
+        color: #c47780;
+    }
+</style>
+    </head>
+    <body>
+        <main>
+            <form class="formcontainer" id="ageForm">
+                <h1>Form Demo</h1>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+                <button type="submit">Submit</button>
+                <div>
+                    Your age is <span id="age_span">0</span> years.
+                </div>
+            </form>
+        </main>
+        <script>
+            document.getElementById("ageForm").addEventListener("submit", validateage);
+            function validateage(event)
+            {
+            event.preventDefault();
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let dob = document.getElementById("dob").value;
+            let age = calculateAge(dob);
+            document.getElementById("age_span").textContent = age;
+            if(age < 18){
+                alert("Sorry " + name + ", you must be at least 18 years old to submit this form.");
+            } 
+            else if (age < 0)
+            {
+                alert("Invalid date of birth. Please enter a valid date.");
+            }
+            else{
+                alert("Thank you " + name + "! Your form has been submitted successfully.");
+            }
+        }
+        function calculateAge(dob) {
+            let birthDate = new Date(dob);
+            let today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            let monthDifference = today.getMonth() - birthDate.getMonth();
+            if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            return age;
+        }
+        
+        </script>
+    </body>
+</html>
